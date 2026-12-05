@@ -1,0 +1,60 @@
+import type { Category } from '@/types';
+
+export const MOCK_CATEGORIES: Category[] = [
+  {
+    id: 'CAT001',
+    name: 'Minuman',
+    description: 'Minuman kemasan dan botol',
+    icon: 'cup-soda',
+    color: '#2563EB',
+    isActive: true,
+  },
+  {
+    id: 'CAT002',
+    name: 'Makanan',
+    description: 'Makanan siap saji dan instan',
+    icon: 'utensils',
+    color: '#F97316',
+    isActive: true,
+  },
+  {
+    id: 'CAT003',
+    name: 'Snack',
+    description: 'Camilan dan keripik',
+    icon: 'cookie',
+    color: '#F59E0B',
+    isActive: true,
+  },
+  {
+    id: 'CAT004',
+    name: 'Sembako',
+    description: 'Kebutuhan pokok rumah tangga',
+    icon: 'shopping-basket',
+    color: '#16A34A',
+    isActive: true,
+  },
+  {
+    id: 'CAT005',
+    name: 'Rokok & Tembakau',
+    description: 'Produk tembakau',
+    icon: 'cigarette',
+    color: '#DC2626',
+    isActive: true,
+  },
+  {
+    id: 'CAT006',
+    name: 'Perawatan Diri',
+    description: 'Sabun, sampo, dan kebutuhan mandi',
+    icon: 'sparkles',
+    color: '#8B5CF6',
+    isActive: true,
+  },
+  {
+    id: 'CAT007',
+    name: 'Rumah Tangga',
+    description: 'Kebutuhan pembersih dan rumah tangga',
+    icon: 'home',
+    color: '#14B8A6',
+    isActive: true,
+  },
+];

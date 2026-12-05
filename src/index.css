@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-background text-text-primary antialiased;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 14px;
+}
+
+/* Focus state yang terlihat untuk aksesibilitas */
+:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+/* Scrollbar tipis dan rapi */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* ===== Print / Receipt ===== */
+.print-root {
+  display: none;
+}
+
+@media print {
+  #app-shell {
+    display: none !important;
+  }
+  .print-root {
+    display: block !important;
+  }
+  @page {
+    margin: 0;
+  }
+  body {
+    background: #fff !important;
+  }
+  .print-root * {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}
+
+.receipt {
+  font-family: 'Courier New', ui-monospace, monospace;
+  color: #000;
+  background: #fff;
+  margin: 0 auto;
+  padding: 8px;
+  box-sizing: border-box;
+}
+.receipt.receipt-58 {
+  width: 58mm;
+}
+.receipt.receipt-80 {
+  width: 80mm;
+}

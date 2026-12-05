@@ -1,0 +1,1037 @@
+# PRODUCT REQUIREMENTS DOCUMENT (PRD)
+# SIMPLEPOS — SIMPLE POINT OF SALE
+
+**Document Version:** 1.0.0  
+**Product Type:** Web-Based POS Frontend  
+**Platform:** Desktop / Laptop  
+**Target Business:** Retail / Minimarket / Toko Kelontong  
+**Development Scope:** Frontend Only  
+**Design Theme:** Light Mode  
+**Currency:** IDR (Indonesian Rupiah)  
+**Language:** Bahasa Indonesia  
+**Status:** Ready for Development
+
+---
+
+# 1. PRODUCT OVERVIEW
+
+## 1.1 Product Description
+
+SimplePOS adalah aplikasi kasir berbasis web yang dirancang untuk membantu operasional toko retail, minimarket, dan toko kelontong.
+
+Aplikasi memiliki antarmuka sederhana, modern, ringan, dan mudah digunakan.
+
+Fokus utama aplikasi adalah mempercepat proses transaksi, mengelola produk, memantau stok, dan melihat laporan penjualan.
+
+Versi pertama difokuskan pada frontend menggunakan mock data tanpa backend.
+
+Arsitektur frontend harus disiapkan agar nantinya mudah diintegrasikan dengan REST API dan database.
+
+## 1.2 Product Goals
+
+1. Mempermudah transaksi penjualan.
+2. Mempercepat pekerjaan kasir.
+3. Mengelola produk dan kategori.
+4. Memantau persediaan barang.
+5. Menampilkan riwayat transaksi.
+6. Menyediakan laporan penjualan.
+7. Menyediakan tampilan profesional dan responsif.
+8. Menyiapkan fondasi frontend untuk pengembangan backend berikutnya.
+
+## 1.3 Target Users
+
+- Owner: Pemilik toko.
+- Admin: Pengelola produk, stok, dan laporan.
+- Cashier: Petugas transaksi penjualan.
+
+---
+
+# 2. DEVELOPMENT SCOPE
+
+## 2.1 Included Features (MVP)
+
+- Dashboard.
+- POS / Halaman Kasir.
+- Product Management.
+- Category Management.
+- Inventory Management.
+- Cart Management.
+- Checkout.
+- Payment Management.
+- Receipt / Struk.
+- Transaction History.
+- Sales Reports.
+- User Management.
+- Application Settings.
+- Barcode Scanner Input.
+- Thermal Receipt Print Layout.
+
+## 2.2 Excluded Features
+
+Fitur berikut tidak termasuk versi pertama:
+
+- Backend API.
+- Database server.
+- Payment gateway.
+- QRIS otomatis.
+- Multi-branch management.
+- Supplier management.
+- Akuntansi.
+- Integrasi marketplace.
+- Sinkronisasi cloud.
+- Multi-tenant system.
+- Online authentication server.
+
+---
+
+# 3. TECHNOLOGY STACK
+
+Gunakan teknologi berikut:
+
+| Technology | Purpose |
+|---|---|
+| React | Frontend Framework |
+| TypeScript | Programming Language |
+| Vite | Development Build Tool |
+| Tailwind CSS | Styling |
+| React Router | Routing |
+| Zustand | State Management |
+| Lucide React | Icons |
+| Recharts | Charts |
+| React Hook Form | Form Management |
+| Zod | Validation |
+| date-fns | Date Formatting |
+
+## 3.1 Development Rules
+
+- Gunakan TypeScript.
+- Gunakan functional components.
+- Gunakan reusable components.
+- Gunakan feature-based architecture.
+- Pisahkan UI, business logic, dan data.
+- Hindari duplikasi komponen.
+- Gunakan mock data terpusat.
+- Gunakan Zustand untuk global state.
+- Gunakan localStorage untuk persistensi demo.
+- Siapkan service layer untuk integrasi API.
+- Jangan menempatkan seluruh aplikasi dalam satu file.
+
+---
+
+# 4. APPLICATION STRUCTURE
+
+## 4.1 Main Navigation
+
+Sidebar menu:
+
+1. Dashboard
+2. Kasir / POS
+3. Produk
+4. Kategori
+5. Stok Barang
+6. Transaksi
+7. Laporan
+8. Pengguna
+9. Pengaturan
+10. Logout
+
+## 4.2 Layout Structure
+
+Aplikasi menggunakan layout:
+
+- Fixed sidebar di sebelah kiri.
+- Header di bagian atas.
+- Main content di sebelah kanan.
+- Breadcrumb.
+- Page title.
+- Action buttons.
+- Responsive content area.
+
+Sidebar harus dapat di-collapse.
+
+---
+
+# 5. FUNCTIONAL REQUIREMENTS
+
+## 5.1 DASHBOARD
+
+### Description
+
+Dashboard menampilkan ringkasan aktivitas operasional toko.
+
+### Components
+
+1. Total Penjualan Hari Ini.
+2. Total Transaksi.
+3. Total Produk.
+4. Stok Menipis.
+5. Sales Chart.
+6. Recent Transactions.
+7. Best Selling Products.
+
+### Functional Requirements
+
+- Menampilkan statistik penjualan.
+- Menampilkan grafik harian.
+- Filter grafik berdasarkan periode.
+- Menampilkan transaksi terbaru.
+- Menampilkan produk terlaris.
+- Menampilkan notifikasi stok rendah.
+
+### Acceptance Criteria
+
+- Seluruh informasi dapat ditampilkan menggunakan mock data.
+- Grafik dapat berubah berdasarkan filter.
+- Statistik menggunakan format Rupiah.
+- Tampilan dashboard responsif.
+
+---
+
+## 5.2 POS / CASHIER PAGE
+
+### Description
+
+Halaman utama transaksi kasir.
+
+Halaman ini menjadi prioritas tertinggi dalam pengembangan.
+
+### Layout
+
+Gunakan dua kolom utama:
+
+LEFT SECTION:
+- Search Product.
+- Barcode Input.
+- Category Filter.
+- Product Grid.
+- Product Card.
+
+RIGHT SECTION:
+- Cart Header.
+- Cart Items.
+- Quantity Controls.
+- Remove Item.
+- Subtotal.
+- Discount.
+- Total.
+- Checkout Button.
+
+### Functional Requirements
+
+1. Mencari produk berdasarkan nama.
+2. Mencari produk berdasarkan SKU.
+3. Input barcode.
+4. Filter berdasarkan kategori.
+5. Menampilkan produk dalam bentuk grid.
+6. Menambahkan produk ke keranjang.
+7. Menambah kuantitas produk.
+8. Mengurangi kuantitas produk.
+9. Menghapus produk dari keranjang.
+10. Mengosongkan keranjang.
+11. Menghitung subtotal otomatis.
+12. Menghitung diskon.
+13. Menghitung total pembayaran.
+14. Menampilkan stok produk.
+15. Mencegah pembelian melebihi stok.
+
+### Product Card
+
+Informasi kartu produk:
+
+- Product Image.
+- Product Name.
+- SKU.
+- Selling Price.
+- Stock Quantity.
+
+### Cart Item
+
+Informasi:
+
+- Product Name.
+- Price.
+- Quantity.
+- Subtotal.
+- Remove Button.
+
+### Business Rules
+
+- Jika produk sudah ada di keranjang, tambahkan kuantitas.
+- Jika produk belum ada, buat item keranjang baru.
+- Kuantitas minimal adalah 1.
+- Kuantitas tidak boleh melebihi stok tersedia.
+- Total dihitung secara otomatis.
+- Semua nominal menggunakan IDR.
+- Produk nonaktif tidak dapat ditambahkan.
+
+### Acceptance Criteria
+
+- Pencarian produk berjalan.
+- Produk dapat ditambahkan ke keranjang.
+- Kuantitas dapat diubah.
+- Subtotal berubah otomatis.
+- Total pembayaran akurat.
+- Keranjang tidak hilang ketika dialog checkout dibuka.
+
+---
+
+## 5.3 CHECKOUT & PAYMENT
+
+### Description
+
+Halaman checkout digunakan untuk menyelesaikan transaksi.
+
+### Payment Methods
+
+- Cash.
+- Transfer Bank.
+- QRIS (manual recording).
+- Debit.
+- E-Wallet (manual recording).
+
+### Checkout Modal
+
+Tampilkan:
+
+- Subtotal.
+- Discount.
+- Tax.
+- Grand Total.
+- Payment Method.
+- Amount Received.
+- Change.
+- Confirm Payment.
+
+### Functional Requirements
+
+- Memilih metode pembayaran.
+- Memasukkan nominal pembayaran.
+- Menampilkan nominal uang cepat.
+- Menghitung uang kembalian.
+- Validasi pembayaran.
+- Konfirmasi transaksi.
+- Menampilkan status transaksi berhasil.
+
+### Business Rules
+
+- Pembayaran tunai harus memenuhi total tagihan.
+- Pembayaran tunai menghitung kembalian.
+- Pembayaran non-tunai tidak menghitung kembalian.
+- Transaksi tidak boleh diproses dua kali.
+- Transaksi berhasil harus mengurangi stok.
+- Setelah pembayaran berhasil, keranjang dikosongkan.
+
+### Acceptance Criteria
+
+- Modal checkout berfungsi.
+- Validasi nominal berjalan.
+- Perhitungan kembalian akurat.
+- Transaksi tersimpan dalam mock transaction store.
+- Stok diperbarui setelah transaksi selesai.
+
+---
+
+## 5.4 RECEIPT / THERMAL PRINT
+
+### Description
+
+Sistem menyediakan tampilan struk pembelian.
+
+### Receipt Information
+
+- Store Name.
+- Store Address.
+- Store Phone.
+- Transaction ID.
+- Transaction Date.
+- Cashier Name.
+- Product List.
+- Product Quantity.
+- Product Price.
+- Subtotal.
+- Discount.
+- Grand Total.
+- Payment Method.
+- Amount Paid.
+- Change.
+- Footer Message.
+
+### Functional Requirements
+
+- Preview struk.
+- Cetak struk.
+- Cetak ulang struk.
+- Format printer thermal 58mm.
+- Format printer thermal 80mm.
+- Print menggunakan browser print dialog.
+- Menyediakan print-specific CSS.
+
+### Acceptance Criteria
+
+- Struk tampil dengan format yang benar.
+- Informasi transaksi sesuai.
+- Tampilan print tidak menyertakan sidebar.
+- Layout sesuai ukuran kertas thermal.
+
+---
+
+## 5.5 PRODUCT MANAGEMENT
+
+### Description
+
+Mengelola seluruh produk toko.
+
+### Product Fields
+
+| Field | Type | Required |
+|---|---|---|
+| ID | String | Yes |
+| SKU | String | Yes |
+| Product Name | String | Yes |
+| Category | String | Yes |
+| Purchase Price | Number | No |
+| Selling Price | Number | Yes |
+| Stock | Number | Yes |
+| Unit | String | Yes |
+| Barcode | String | No |
+| Image | String | No |
+| Status | Boolean | Yes |
+
+### Functional Requirements
+
+- Create Product.
+- Read Product.
+- Update Product.
+- Delete Product.
+- Search Product.
+- Filter Category.
+- Filter Status.
+- Upload Product Image.
+- Update Selling Price.
+- Update Stock.
+- Activate / Deactivate Product.
+
+### Validation
+
+- Product name wajib diisi.
+- SKU harus unik.
+- Selling price harus lebih dari nol.
+- Stock tidak boleh negatif.
+- Category wajib dipilih.
+- Unit wajib diisi.
+
+---
+
+## 5.6 CATEGORY MANAGEMENT
+
+### Description
+
+Mengelola kategori produk.
+
+### Fields
+
+- Category ID.
+- Category Name.
+- Description.
+- Icon.
+- Color.
+- Product Count.
+- Status.
+
+### Functional Requirements
+
+- Create Category.
+- Edit Category.
+- Delete Category.
+- Search Category.
+- Display Product Count.
+
+### Business Rules
+
+Kategori yang masih digunakan produk tidak boleh dihapus tanpa konfirmasi dan penanganan produk terkait.
+
+---
+
+## 5.7 INVENTORY MANAGEMENT
+
+### Description
+
+Mengelola persediaan barang.
+
+### Functional Requirements
+
+- Menampilkan stok semua produk.
+- Menambahkan stok.
+- Mengurangi stok.
+- Penyesuaian stok.
+- Menampilkan stok minimum.
+- Menampilkan riwayat perubahan stok.
+- Filter stok.
+- Search produk.
+
+### Stock Movement Fields
+
+- Movement ID.
+- Product ID.
+- Product Name.
+- Movement Type.
+- Quantity.
+- Previous Stock.
+- New Stock.
+- Date.
+- User.
+- Notes.
+
+### Movement Types
+
+- Stock In.
+- Stock Out.
+- Adjustment.
+- Sales.
+- Cancellation Return.
+
+### Acceptance Criteria
+
+- Setiap perubahan stok dicatat.
+- Stok tidak boleh negatif.
+- Stok diperbarui setelah transaksi.
+- Stok dikembalikan ketika transaksi dibatalkan.
+
+---
+
+## 5.8 TRANSACTION HISTORY
+
+### Description
+
+Menampilkan semua transaksi yang telah dilakukan.
+
+### Table Columns
+
+- Transaction ID.
+- Date.
+- Cashier.
+- Total Items.
+- Payment Method.
+- Total Amount.
+- Status.
+- Action.
+
+### Functional Requirements
+
+- Search Transaction.
+- Filter Date.
+- Filter Payment Method.
+- Filter Status.
+- View Detail.
+- Print Receipt.
+- Cancel Transaction.
+
+### Business Rules
+
+- Transaksi yang dibatalkan harus memiliki alasan.
+- Pembatalan mengembalikan stok.
+- Transaksi selesai tidak boleh dihapus permanen.
+- Perubahan status harus dicatat.
+
+---
+
+## 5.9 SALES REPORT
+
+### Description
+
+Menampilkan laporan aktivitas penjualan.
+
+### Report Types
+
+- Daily Sales.
+- Weekly Sales.
+- Monthly Sales.
+- Product Sales.
+- Category Sales.
+- Payment Method Report.
+- Best Selling Products.
+
+### Summary Information
+
+- Gross Sales.
+- Net Sales.
+- Total Transactions.
+- Total Items Sold.
+- Total Discount.
+- Average Transaction Value.
+
+### Functional Requirements
+
+- Filter tanggal.
+- Filter periode.
+- Grafik penjualan.
+- Tabel laporan.
+- Export CSV.
+- Export Excel.
+- Export PDF.
+
+---
+
+## 5.10 USER MANAGEMENT
+
+### User Roles
+
+OWNER:
+- Full access.
+
+ADMIN:
+- Dashboard.
+- Products.
+- Categories.
+- Inventory.
+- Transactions.
+- Reports.
+
+CASHIER:
+- POS.
+- Checkout.
+- Transaction History.
+- Receipt.
+
+### Functional Requirements
+
+- Create User.
+- Edit User.
+- Change Role.
+- Activate User.
+- Deactivate User.
+- Login.
+- Logout.
+
+Catatan: Autentikasi pada versi frontend menggunakan simulasi. Jangan menganggap role frontend sebagai pengamanan produksi.
+
+---
+
+## 5.11 APPLICATION SETTINGS
+
+### Store Settings
+
+- Store Name.
+- Store Logo.
+- Store Address.
+- Store Phone.
+- Store Email.
+- Receipt Footer.
+
+### Transaction Settings
+
+- Currency.
+- Tax.
+- Default Discount.
+- Transaction Prefix.
+- Receipt Size.
+
+### Appearance Settings
+
+- Light Mode.
+- Sidebar Collapse.
+- Display Preferences.
+
+---
+
+# 6. UI/UX REQUIREMENTS
+
+## 6.1 Design Direction
+
+Gunakan desain modern, minimalis, profesional, dan bersih.
+
+Design references:
+
+- Modern SaaS Dashboard.
+- Minimal POS Interface.
+- Clean Admin Panel.
+- Professional Retail Software.
+
+## 6.2 Color System
+
+| Token | Color |
+|---|---|
+| Primary | #2563EB |
+| Background | #F8FAFC |
+| Surface | #FFFFFF |
+| Text Primary | #0F172A |
+| Text Secondary | #64748B |
+| Border | #E2E8F0 |
+| Success | #16A34A |
+| Warning | #F59E0B |
+| Danger | #DC2626 |
+
+## 6.3 Typography
+
+Primary Font: Inter.
+
+Font hierarchy:
+
+- Page Title: 24px.
+- Section Title: 18px.
+- Body: 14px.
+- Caption: 12px.
+
+## 6.4 Component Standards
+
+Buat reusable components:
+
+- Button.
+- Input.
+- Select.
+- Search Input.
+- Modal.
+- Confirmation Dialog.
+- Toast.
+- Data Table.
+- Pagination.
+- Product Card.
+- Stat Card.
+- Status Badge.
+- Dropdown.
+- Sidebar.
+- Header.
+- Breadcrumb.
+- Empty State.
+- Loading State.
+- Error State.
+
+## 6.5 UX Principles
+
+- Minimal clicks.
+- Fast transaction flow.
+- Clear visual hierarchy.
+- Consistent spacing.
+- Readable typography.
+- Keyboard-friendly navigation.
+- Clear error messages.
+- Confirmation for destructive actions.
+- No unnecessary animation.
+
+---
+
+# 7. FRONTEND ARCHITECTURE
+
+Recommended folder structure:
+
+src/
+├── assets/
+├── components/
+│   ├── ui/
+│   ├── layout/
+│   └── shared/
+├── features/
+│   ├── dashboard/
+│   ├── pos/
+│   ├── products/
+│   ├── categories/
+│   ├── inventory/
+│   ├── transactions/
+│   ├── reports/
+│   ├── users/
+│   └── settings/
+├── hooks/
+├── services/
+├── stores/
+├── types/
+├── utils/
+├── mock-data/
+├── routes/
+└── App.tsx
+
+## 7.1 State Management
+
+Gunakan Zustand.
+
+Stores:
+
+- authStore.
+- cartStore.
+- productStore.
+- categoryStore.
+- inventoryStore.
+- transactionStore.
+- settingsStore.
+
+## 7.2 Data Persistence
+
+Gunakan localStorage untuk menyimpan data demo:
+
+- Products.
+- Categories.
+- Transactions.
+- Inventory.
+- Cart.
+- Settings.
+- Demo Users.
+
+Buat mekanisme reset mock data.
+
+Gunakan repository/service abstraction agar localStorage dapat diganti dengan API service tanpa mengubah komponen utama.
+
+---
+
+# 8. DATA MODELS
+
+## 8.1 Product
+
+{
+  "id": "PRD001",
+  "sku": "SKU001",
+  "name": "Air Mineral 600ml",
+  "categoryId": "CAT001",
+  "purchasePrice": 2500,
+  "sellingPrice": 4000,
+  "stock": 100,
+  "minStock": 10,
+  "unit": "pcs",
+  "barcode": "899000001",
+  "image": null,
+  "isActive": true
+}
+
+## 8.2 Category
+
+{
+  "id": "CAT001",
+  "name": "Minuman",
+  "description": "Kategori minuman",
+  "isActive": true
+}
+
+## 8.3 Transaction
+
+{
+  "id": "TRX001",
+  "date": "2026-12-04T10:00:00",
+  "cashierId": "USR001",
+  "subtotal": 100000,
+  "discount": 5000,
+  "tax": 0,
+  "total": 95000,
+  "paymentMethod": "cash",
+  "amountPaid": 100000,
+  "change": 5000,
+  "status": "completed"
+}
+
+## 8.4 Transaction Item
+
+{
+  "id": "ITEM001",
+  "transactionId": "TRX001",
+  "productId": "PRD001",
+  "productName": "Air Mineral 600ml",
+  "quantity": 2,
+  "price": 4000,
+  "subtotal": 8000
+}
+
+## 8.5 User
+
+{
+  "id": "USR001",
+  "name": "Admin",
+  "username": "admin",
+  "role": "owner",
+  "isActive": true
+}
+
+---
+
+# 9. BUSINESS RULES
+
+1. Semua harga menggunakan mata uang IDR.
+2. Semua perhitungan menggunakan angka numerik, bukan string terformat.
+3. Format tampilan uang menggunakan locale id-ID.
+4. Produk harus aktif untuk dapat dijual.
+5. Produk harus memiliki stok yang cukup.
+6. Kuantitas transaksi minimal satu.
+7. Transaksi selesai akan mengurangi stok.
+8. Transaksi dibatalkan akan mengembalikan stok.
+9. Setiap transaksi memiliki ID unik.
+10. Setiap transaksi menyimpan snapshot nama dan harga produk.
+11. Keranjang harus kosong setelah transaksi sukses.
+12. Pembayaran tunai harus menghitung kembalian.
+13. Pembayaran tidak boleh diproses dua kali.
+14. Data laporan dihitung dari transaksi yang selesai.
+15. Transaksi batal tidak dihitung sebagai penjualan.
+16. Stok tidak boleh negatif.
+17. Semua tindakan penting memiliki validasi.
+
+---
+
+# 10. BARCODE SCANNER REQUIREMENTS
+
+Barcode scanner pada MVP menggunakan input keyboard emulation.
+
+Requirements:
+
+- Sediakan input barcode.
+- Scanner dapat mengirimkan kode barcode.
+- Sistem mencari produk berdasarkan barcode.
+- Produk ditemukan akan masuk ke keranjang.
+- Produk tidak ditemukan menampilkan notifikasi.
+- Fokus input barcode harus mudah diaktifkan.
+- Mendukung scanner USB yang bertindak sebagai keyboard.
+
+Tidak wajib menggunakan kamera pada versi pertama.
+
+---
+
+# 11. NON-FUNCTIONAL REQUIREMENTS
+
+| Requirement | Target |
+|---|---|
+| Performance | Fast page rendering |
+| Responsiveness | Desktop first |
+| Browser | Chrome, Edge, Firefox |
+| Accessibility | Keyboard navigation |
+| Reliability | Stable UI state |
+| Maintainability | Modular components |
+| Security | No production secrets in frontend |
+| Localization | Indonesian |
+| Currency | IDR |
+| Date Format | dd MMM yyyy |
+| Error Handling | Clear error messages |
+
+Target tampilan utama: 1366 × 768 pixels.
+
+Tetap sediakan responsive fallback untuk tablet dan layar lebih kecil.
+
+---
+
+# 12. TESTING REQUIREMENTS
+
+Test scenarios:
+
+| ID | Scenario | Expected Result |
+|---|---|---|
+| TC01 | Open Dashboard | Dashboard displayed |
+| TC02 | Search Product | Product found |
+| TC03 | Add Product | Added to cart |
+| TC04 | Increase Quantity | Cart updated |
+| TC05 | Remove Product | Item removed |
+| TC06 | Checkout Cash | Payment processed |
+| TC07 | Insufficient Payment | Validation error |
+| TC08 | Out of Stock | Cannot purchase |
+| TC09 | Complete Transaction | Stock reduced |
+| TC10 | Print Receipt | Receipt displayed |
+| TC11 | Cancel Transaction | Stock restored |
+| TC12 | Search Transaction | Transaction found |
+| TC13 | Filter Reports | Report updated |
+| TC14 | Create Product | Product saved |
+| TC15 | Edit Product | Product updated |
+| TC16 | Delete Product | Confirmation required |
+| TC17 | Scan Barcode | Product found |
+| TC18 | Reset Demo Data | Initial data restored |
+
+---
+
+# 13. DEVELOPMENT ROADMAP
+
+## Phase 1: Foundation
+
+- Setup React + Vite.
+- Setup TypeScript.
+- Setup Tailwind CSS.
+- Setup routing.
+- Setup global layout.
+- Setup design system.
+- Setup reusable components.
+
+## Phase 2: Core POS
+
+- Product grid.
+- Product search.
+- Barcode input.
+- Category filter.
+- Cart management.
+- Checkout modal.
+- Payment calculations.
+
+## Phase 3: Product Management
+
+- Product CRUD.
+- Category CRUD.
+- Stock management.
+- Inventory history.
+
+## Phase 4: Transactions
+
+- Transaction storage.
+- Transaction history.
+- Transaction details.
+- Receipt preview.
+- Thermal printing.
+
+## Phase 5: Dashboard & Reports
+
+- Dashboard statistics.
+- Sales chart.
+- Product analytics.
+- Sales reports.
+- Export functionality.
+
+## Phase 6: Finalization
+
+- Responsive optimization.
+- Functional testing.
+- UI refinement.
+- Bug fixing.
+- Performance optimization.
+
+---
+
+# 14. DEFINITION OF DONE
+
+MVP dinyatakan selesai jika:
+
+- Semua halaman utama tersedia.
+- Semua navigasi berfungsi.
+- Dashboard menampilkan mock data.
+- Product CRUD berfungsi.
+- Category CRUD berfungsi.
+- Inventory management berfungsi.
+- POS dapat melakukan transaksi.
+- Cart berfungsi dengan benar.
+- Checkout berfungsi.
+- Payment calculation akurat.
+- Barcode input berfungsi.
+- Transaksi tersimpan.
+- Stok diperbarui.
+- Receipt dapat dicetak.
+- Transaction history tersedia.
+- Sales report tersedia.
+- LocalStorage persistence berjalan.
+- Responsive layout berfungsi.
+- Tidak terdapat error kritis.
+
+---
+
+# 15. FINAL DEVELOPMENT INSTRUCTIONS
+
+Gunakan dokumen PRD ini sebagai sumber utama pengembangan SimplePOS.
+
+Instruksi implementasi:
+
+1. Ikuti seluruh requirement dalam dokumen ini.
+2. Jangan menghilangkan fitur MVP.
+3. Jangan membuat fitur di luar scope tanpa persetujuan.
+4. Prioritaskan fungsi POS dan checkout.
+5. Gunakan desain minimalis dan profesional.
+6. Buat setiap halaman secara modular.
+7. Gunakan mock data yang realistis.
+8. Pastikan seluruh tombol dan interaksi berfungsi.
+9. Hindari elemen UI dekoratif yang tidak memiliki fungsi.
+10. Pastikan seluruh perhitungan transaksi akurat.
+11. Jangan mengklaim fitur backend sudah berjalan.
+12. Siapkan frontend agar dapat diintegrasikan dengan backend di masa depan.
+
+**PRODUCT SUCCESS CRITERIA**
+
+SimplePOS MVP harus mampu menjalankan simulasi operasional toko retail dari pengelolaan produk, transaksi kasir, pembayaran, pencetakan struk, hingga laporan penjualan menggunakan frontend dan mock data.
+
+**END OF DOCUMENT**
+
+Version 1.0.0 — SimplePOS PRD
